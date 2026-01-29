@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estadísticas Flag Football</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-white font-sans p-6">
+
+    <div class="max-w-6xl mx-auto">
+        <header class="text-center mb-12">
+            <h1 id="titulo-torneo" class="text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-orange-600 uppercase tracking-tighter">Cargando...</h1>
+            <p class="text-gray-400 mt-2 font-medium">Temporada Regular 2026</p>
+        </header>
+
+        <h2 class="text-2xl font-bold mb-6 border-l-4 border-yellow-500 pl-4 uppercase">Líderes Individuales</h2>
+        <div id="grid-lideres" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12"></div>
+
+        <h2 class="text-2xl font-bold mb-6 border-l-4 border-green-500 pl-4 uppercase">Próxima Jornada</h2>
+        <div id="calendario" class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-12">
+            </div>
+
+        <h2 class="text-2xl font-bold mb-6 border-l-4 border-blue-500 pl-4 uppercase text-white">Tabla de Posiciones</h2>
+        <div class="overflow-hidden bg-gray-800 rounded-xl border border-gray-700 shadow-2xl">
+            <table class="w-full text-left">
+                <thead class="bg-gray-700/50 text-yellow-500 uppercase text-xs tracking-wider">
+                    <tr>
+                        <th class="p-5">Equipo</th>
+                        <th class="p-5 text-center">G</th>
+                        <th class="p-5 text-center">P</th>
+                        <th class="p-5 text-center">PF</th>
+                        <th class="p-5 text-center">PA</th>
+                        <th class="p-5 text-center">Dif</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-cuerpo" class="divide-y divide-gray-700"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        async function cargarDatos() {
+            try {
+                const res = await fetch('data.json');
+                const datos = await res.json();
+                document.getElementById('titulo-torneo').innerText = datos.torneo;
+
+                // LÍDERES
+                document.getElementById('grid-lideres').innerHTML = datos.lideres.map(l => `
+                    <div class="bg-gray-800 p-5 rounded-xl border-b-4 border-yellow-500 shadow-lg">
+                        <p class="text-xs text-gray-400 uppercase font-bold">${l.categoria}</p>
+                        <h3 class="text-lg font-bold">${l.jugador}</h3>
+                        <p class="text-yellow-500 text-sm">${l.equipo} • <span class="text-white font-black">${l.valor}</span></p>
+                    </div>
+                `).join('');
+
+                // CALENDARIO
+                document.getElementById('calendario').innerHTML = datos.proximos_partidos.map(p => `
+                    <div class="bg-gray-800/50 p-4 rounded-lg border border-gray-700 flex justify-between items-center shadow-md">
+                        <div class="text-left text-sm text-gray-400 uppercase font-bold">
+                            <p>${p.fecha}</p>
+                            <p class="text-green-400">${p.hora}</p>
+                        </div>
+                        <div class="flex-1 text-center font-bold text-lg">
+                            <span class="text-blue-400">${p.local}</span> 
+                            <span class="text-gray-500 mx-2">VS</span> 
+                            <span class="text-red-400">${p.visitante}</span>
+                        </div>
+                        <div class="text-right text-xs text-gray-400 italic">
+                            ${p.campo}
+                        </div>
+                    </div>
+                `).join('');
+
+                // TABLA
+                datos.equipos.sort((a, b) => b.g - a.g);
+                document.getElementById('tabla-cuerpo').innerHTML = datos.equipos.map(eq => `
+                    <tr class="hover:bg-gray-700/30 transition-colors">
+                        <td class="p-5 font-bold">${eq.nombre}</td>
+                        <td class="p-5 text-center">${eq.g}</td>
+                        <td class="p-5 text-center">${eq.p}</td>
+                        <td class="p-5 text-center">${eq.pf}</td>
+                        <td class="p-5 text-center">${eq.pa}</td>
+                        <td class="p-5 text-center font-mono ${eq.pf-eq.pa >= 0 ? 'text-green-400' : 'text-red-400'}">${eq.pf-eq.pa}</td>
+                    </tr>
+                `).join('');
+
+            } catch (e) { console.error(e); }
+        }
+        cargarDatos();
+    </script>
+</body>
+</html>

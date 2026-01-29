@@ -1,0 +1,19 @@
+{
+  "torneo": "Liga Flag Football 2026",
+  "lideres": [
+    { "categoria": "Pases Lanzados", "jugador": "Carlos Ruiz", "equipo": "Dragones", "valor": "12" },
+    { "categoria": "Intercepciones", "jugador": "Luis Mora", "equipo": "Titanes", "valor": "5" },
+    { "categoria": "Sacks", "jugador": "Héctor Vega", "equipo": "Vikingos", "valor": "8" },
+    { "categoria": "Máximo Anotador", "jugador": "Ana Silva", "equipo": "Raptors", "valor": "42 pts" }
+  ],
+  "proximos_partidos": [
+    { "fecha": "Sábado 31 Ene", "hora": "09:00 AM", "local": "Dragones", "visitante": "Titanes", "campo": "Campo 1" },
+    { "fecha": "Sábado 31 Ene", "hora": "10:30 AM", "local": "Raptors", "visitante": "Vikingos", "campo": "Campo 2" }
+  ],
+  "equipos": [
+    { "nombre": "Dragones", "g": 4, "p": 0, "pf": 120, "pa": 45 },
+    { "nombre": "Titanes", "g": 3, "p": 1, "pf": 98, "pa": 60 },
+    { "nombre": "Raptors", "g": 1, "p": 3, "pf": 50, "pa": 85 },
+    { "nombre": "Vikingos", "g": 0, "p": 4, "pf": 30, "pa": 108 }
+  ]
+}
